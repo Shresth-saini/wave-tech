@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wave Tech | Neural Intelligence. Human Impact.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            /* Color Palette */
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%);
+            --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --gradient-neural: linear-gradient(135deg, 
+                rgba(37, 99, 235, 0.1) 0%, 
+                rgba(139, 92, 246, 0.1) 50%, 
+                rgba(6, 182, 212, 0.1) 100%);
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+            
+            /* Spacing */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+            --shadow-glow: 0 0 32px rgba(37, 99, 235, 0.2);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            color: var(--light);
+            background: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+        }
+        
+        p {
+            font-size: 1.125rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 1.125rem;
+            transition: all var(--transition-normal);
+            border: none;
+            cursor: pointer;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 0.5rem 0;
+            font-weight: 500;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 6rem;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            z-index: -2;
+        }
+        
+        .hero-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: pulse 15s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+        
+        .description {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+        
+        /* Grid Layouts */
+        .tech-grid, .pipeline, .metrics-grid, .application-cards, .principles {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .tech-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .pipeline {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        .metrics-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .application-cards {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+        
+        .principles {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        /* Cards */
+        .tech-card, .pipeline-step, .app-card, .principle, .demo-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tech-card::before, .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-neural);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .tech-card:hover, .app-card:hover, .demo-option:hover {
+            transform: translateY(-8px);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tech-card:hover::before, .app-card:hover::before {
+            opacity: 1;
+        }
+        
+        .tech-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pipeline-step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+        
+        /* Metrics */
+        .metric {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Applications */
+        .app-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .app-card ul li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .app-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        
+        /* Testimonial */
+        .testimonial {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            text-align: center;
+        }
+        
+        blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+        
+        blockquote::before {
+            content: '"';
+            font-size: 8rem;
+            position: absolute;
+            top: -2rem;
+            left: 2rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: serif;
+        }
+        
+        cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        /* Demo Options */
+        .demo-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .demo-option {
+            text-align: center;
+        }
+        
+        .demo-option .btn {
+            margin-top: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .link-group h4 {
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        
+        .link-group a {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--gray);
+            transition: color var(--transition-fast);
+        }
+        
+        .link-group a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .fade-in-delay {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* Brain Wave Animation */
+        .brain-wave {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25' fill='%232563eb'/%3E%3Cpath d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35,6.36,119.13-6.2,32.18-10.69,60.74-28,89-44.47C939.06,29.08,1053,30.88,1200,52.47V0Z' opacity='.5' fill='%238b5cf6'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🧠</div>
+                    <span>Wave Tech</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#technology" class="nav-link">Technology</a>
+                    <a href="#applications" class="nav-link">Applications</a>
+                    <a href="#ethics" class="nav-link">Ethics</a>
+                    <a href="#demo" class="nav-link">Demo</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <a href="#demo" class="btn btn-secondary">Try Demo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-waves"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Decoding Thought, Empowering Humanity</h1>
+                <p class="tagline">Where Brain Waves Meet Artificial Intelligence</p>
+                <p class="description">
+                    At Wave Tech, we're pioneering the next frontier in human-computer interaction: 
+                    <strong>real-time brain state decoding</strong>. Using multimodal AI that processes 
+                    both text and visual inputs, we translate neural activity into actionable insights 
+                    for healthcare, research, and human augmentation.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#solutions" class="btn btn-primary">Explore Solutions</a>
+                    <a href="#demo" class="btn btn-secondary">
+                        Live Demo 
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="brain-wave"></div>
+        <div class="brain-visualization">
+          <canvas id="brainCanvas"></canvas>
+      </div>
+      
+      <style>
+          .brain-visualization {
+              position: absolute;
+              right: 5%;
+              top: 50%;
+              transform: translateY(-50%);
+              width: 500px;
+              height: 500px;
+              z-index: -1;
+              opacity: 0.3;
+          }
+          
+          @media (max-width: 1200px) {
+              .brain-visualization {
+                  display: none;
+              }
+          }
+      </style>
+      
+      <script>
+          // Brain wave animation canvas
+          const canvas = document.getElementById('brainCanvas');
+          const ctx = canvas.getContext('2d');
+          
+          canvas.width = 500;
+          canvas.height = 500;
+          
+          let particles = [];
+          
+          class Particle {
+              constructor() {
+                  this.x = Math.random() * canvas.width;
+                  this.y = Math.random() * canvas.height;
+                  this.size = Math.random() * 3 + 1;
+                  this.speedX = Math.random() * 1 - 0.5;
+                  this.speedY = Math.random() * 1 - 0.5;
+                  this.color = `rgba(${37 + Math.random() * 50}, ${99 + Math.random() * 50}, ${235 + Math.random() * 50}, ${0.3})`;
+              }
+              
+              update() {
+                  this.x += this.speedX;
+                  this.y += this.speedY;
+                  
+                  if(this.x > canvas.width) this.x = 0;
+                  if(this.x < 0) this.x = canvas.width;
+                  if(this.y > canvas.height) this.y = 0;
+                  if(this.y < 0) this.y = canvas.height;
+              }
+              
+              draw() {
+                  ctx.fillStyle = this.color;
+                  ctx.beginPath();
+                  ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                  ctx.fill();
+              }
+          }
+          
+          function init() {
+              particles = [];
+              for(let i = 0; i < 100; i++) {
+                  particles.push(new Particle());
+              }
+          }
+          
+          function animate() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              
+              // Draw connections
+              for(let i = 0; i < particles.length; i++) {
+                  for(let j = i; j < particles.length; j++) {
+                      const dx = particles[i].x - particles[j].x;
+                      const dy = particles[i].y - particles[j].y;
+                      const distance = Math.sqrt(dx * dx + dy * dy);
+                      
+                      if(distance < 100) {
+                          ctx.beginPath();
+                          ctx.strokeStyle = `rgba(139, 92, 246, ${0.1 * (1 - distance/100)})`;
+                          ctx.lineWidth = 0.5;
+                          ctx.moveTo(particles[i].x, particles[i].y);
+                          ctx.lineTo(particles[j].x, particles[j].y);
+                          ctx.stroke();
+                      }
+                  }
+              }
+              
+              // Update and draw particles
+              particles.forEach(particle => {
+                  particle.update();
+                  particle.draw();
+              });
+              
+              requestAnimationFrame(animate);
+          }
+          
+          init();
+          animate();
+      </script>
+    </section>
+
+    <!-- About Section -->
+    <section id="technology" class="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Redefining Neural Interfaces</h2>
+            </div>
+            
+            <div class="mission-statement fade-in-delay">
+                <h3>Our Mission</h3>
+                <p>
+                    To bridge the gap between human cognition and machine understanding, 
+                    creating technologies that <strong>restore communication</strong> for the speech-impaired, 
+                    <strong>enhance cognitive assessment</strong> for neurological disorders, and 
+                    <strong>advance neuroscience research</strong> through unprecedented brain decoding accuracy.
+                </p>
+            </div>
+            
+            <div class="core-technology fade-in-delay">
+                <h3>The Wave Tech Difference</h3>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="icon">🧠</div>
+                        <h4>Multimodal Intelligence</h4>
+                        <p>
+                            Unlike single-modality systems, we decode <strong>both Ongoing Visual Perception 
+                            AND Working Memory AND Recent Episodic Memory</strong> simultaneously from 
+                            text and image inputs—just like the human brain processes information.
+                        </p>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <div class="icon">⚡</div>
+                        <h4>Real-Time Decoding</h4>
+                        <p>
+                            Our proprietary algorithms process EEG, fMRI, and ECoG signals with 
+                            <strong>sub-second latency</strong>, enabling live thought-to-text communication 
+                            and instantaneous cognitive state monitoring.
+                        </p>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <div class="icon">🛡️</div>
+                        <h4>Privacy-First Architecture</h4>
+                        <p>
+                            Brain data never leaves local processing. Our <strong>zero-permission API</strong> 
+                            ensures neural privacy while maintaining state-of-the-art decoding accuracy 
+                            through federated learning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Pipeline -->
+    <section class="technology">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>How We Decode the Mind</h2>
+            </div>
+            
+            <div class="pipeline fade-in-delay">
+                <div class="pipeline-step">
+                    <div class="step-number">1</div>
+                    <h3>Multimodal Input</h3>
+                    <p>
+                        Accepts <strong>text descriptions AND visual images</strong>—just like human perception. 
+                        Whether it's a patient describing symptoms or an image of what they see, 
+                        our system understands context from multiple sensory channels.
+                    </p>
+                </div>
+                
+                <div class="pipeline-step">
+                    <div class="step-number">2</div>
+                    <h3>Three-State Decoding</h3>
+                    <p>
+                        Simultaneously analyzes:
+                        <ul>
+                            <li><strong>Ongoing Visual Perception:</strong> What you're seeing right now</li>
+                            <li><strong>Working Memory:</strong> What you're actively holding in mind</li>
+                            <li><strong>Recent Episodic Memory:</strong> What you experienced minutes ago</li>
+                        </ul>
+                    </p>
+                </div>
+                
+                <div class="pipeline-step">
+                    <div class="step-number">3</div>
+                    <h3>Actionable Output</h3>
+                    <p>
+                        Delivers <strong>natural language explanations with confidence scores</strong>, 
+                        simulated brain activation maps, and task-specific predictions for immediate 
+                        clinical or research application.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="accuracy-metrics fade-in-delay">
+                <h3 style="text-align: center; margin-bottom: 3rem;">Proven Accuracy</h3>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-value">92.3%</div>
+                        <div class="metric-label">Visual Perception Decoding</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">87.6%</div>
+                        <div class="metric-label">Working Memory Classification</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">84.1%</div>
+                        <div class="metric-label">Episodic Memory Recall</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">&lt;350ms</div>
+                        <div class="metric-label">Real-Time Latency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section id="applications" class="applications">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Transforming Industries</h2>
+            </div>
+            
+            <div class="application-cards fade-in-delay">
+                <div class="app-card healthcare">
+                    <h3>🏥 Healthcare & Neurology</h3>
+                    <ul>
+                        <li><strong>Locked-in Syndrome Communication:</strong> Give voice to the voiceless</li>
+                        <li><strong>Dementia Early Detection:</strong> Identify cognitive decline 3-5 years earlier</li>
+                        <li><strong>Stroke Rehabilitation:</strong> Monitor neural recovery in real-time</li>
+                        <li><strong>Mental Health Assessment:</strong> Objectively measure depression, anxiety states</li>
+                    </ul>
+                </div>
+                
+                <div class="app-card research">
+                    <h3>🔬 Neuroscience Research</h3>
+                    <ul>
+                        <li><strong>Consciousness Studies:</strong> Quantify awareness in coma patients</li>
+                        <li><strong>Memory Research:</strong> Track how memories form and consolidate</li>
+                        <li><strong>Brain Mapping:</strong> Create detailed neural activation atlases</li>
+                        <li><strong>Drug Efficacy:</strong> Measure neurological drug impacts objectively</li>
+                    </ul>
+                </div>
+                
+                <div class="app-card assistive">
+                    <h3>🦾 Assistive Technology</h3>
+                    <ul>
+                        <li><strong>Brain-Controlled Interfaces:</strong> Type, navigate, communicate with thought</li>
+                        <li><strong>Cognitive Augmentation:</strong> External memory storage and recall</li>
+                        <li><strong>Education:</strong> Identify learning difficulties through neural patterns</li>
+                        <li><strong>Accessibility:</strong> Thought-controlled smart home environments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethics Section -->
+    <section id="ethics" class="ethics">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Responsible Innovation</h2>
+            </div>
+            
+            <div class="principles fade-in-delay">
+                <div class="principle">
+                    <h3>🧠 Neural Privacy First</h3>
+                    <p>
+                        Your thoughts are yours alone. Wave Tech's architecture ensures 
+                        <strong>zero data leaves local processing</strong>, with optional 
+                        cloud features requiring explicit opt-in and granular permission controls.
+                    </p>
+                </div>
+                
+                <div class="principle">
+                    <h3>⚖️ Ethical by Design</h3>
+                    <p>
+                        We've implemented <strong>10 core neurorights protections</strong> 
+                        including mental privacy, cognitive liberty, and psychological 
+                        continuity—aligning with emerging international standards.
+                    </p>
+                </div>
+                
+                <div class="principle">
+                    <h3>🌍 Inclusive Technology</h3>
+                    <p>
+                        From hospital ICU to home use, our solutions work across 
+                        <strong>EEG, fMRI, ECoG, and emerging neural interfaces</strong>, 
+                        accessible to both research institutions and individual users.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="compliance fade-in-delay" style="text-align: center; margin-top: 3rem;">
+                <p>
+                    <strong>Compliant with:</strong> HIPAA, GDPR, FDA Class II Medical Device, 
+                    UNESCO Neuroethics Framework, Chile Neurorights Law
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="cta-demo">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Experience the Future of Brain-Computer Interface</h2>
+            </div>
+            
+            
+                
+                <div class="demo-option">
+                    <h3>Video Demo</h3>
+                    <p>Try our multimodal brain decoder with your own text and images</p>
+                    <a href="/live-demo" class="btn btn-primary">Launch Demo <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+      <!-- Results will appear here -->
+  </div>
+</div>
+
+<style>
+  .interactive-demo {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      margin-top: 3rem;
+  }
+  
+  .demo-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+  }
+  
+  .input-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+  }
+  
+  textarea, select {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      color: white;
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      resize: vertical;
+  }
+  
+  textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+  
+  .image-upload {
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition-normal);
+  }
+  
+  .image-upload:hover {
+      border-color: var(--primary);
+  }
+  
+  .upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+  }
+  
+  .upload-label i {
+      font-size: 2rem;
+      color: var(--gray);
+  }
+  
+  .demo-results {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius-md);
+      display: none;
+  }
+  
+  .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .result-item:last-child {
+      border-bottom: none;
+  }
+</style>
+
+<script>
+  // Demo functionality
+  document.getElementById('decode-btn').addEventListener('click', async () => {
+      const text = document.getElementById('demo-text').value;
+      const task = document.getElementById('demo-task').value;
+      const resultsDiv = document.getElementById('demo-results');
+      
+      if(!text.trim()) {
+          alert('Please enter some text to decode');
+          return;
+      }
+      
+      // Show loading
+      resultsDiv.innerHTML = `
+          <div class="loading">
+              <i class="fas fa-brain fa-spin"></i>
+              <p>Analyzing neural patterns...</p>
+          </div>
+      `;
+      resultsDiv.style.display = 'block';
+      
+      // Simulate API call
+      setTimeout(() => {
+          const tasks = {
+              'auto': 'Auto-detected: Visual Perception',
+              'perception': 'Visual Perception Analysis',
+              'working_memory': 'Working Memory Analysis',
+              'episodic': 'Episodic Memory Analysis'
+          };
+          
+          const predictions = {
+              'perception': ['Animal', 'Face', 'Building', 'Vehicle', 'Tool'],
+              'working_memory': ['Maintaining Information', 'Not Maintaining'],
+              'episodic': ['Remembered', 'New']
+          };
+          
+          const randomTask = task === 'auto' ? 
+              ['perception', 'working_memory', 'episodic'][Math.floor(Math.random() * 3)] : 
+              task;
+          
+          const prediction = predictions[randomTask][Math.floor(Math.random() * predictions[randomTask].length)];
+          const confidence = (80 + Math.random() * 15).toFixed(1);
+          
+          resultsDiv.innerHTML = `
+              <h4>🧠 Decoding Results</h4>
+              <div class="result-item">
+                  <span><strong>Task Detected:</strong></span>
+                  <span>${tasks[task]}</span>
+              </div>
+              <div class="result-item">
+                  <span><strong>Prediction:</strong></span>
+                  <span>${prediction}</span>
+              </div>
+              <div class="result-item">
+                  <span><strong>Confidence:</strong></span>
+                  <span class="confidence-value">${confidence}%</span>
+              </div>
+              <div class="result-item">
+                  <span><strong>Brain Regions Activated:</strong></span>
+                  <span>${getRandomBrainRegions()}</span>
+              </div>
+          `;
+      }, 1500);
+  });
+  
+  function getRandomBrainRegions() {
+      const regions = [
+          'Visual Cortex + Prefrontal',
+          'Hippocampus + Temporal Lobe',
+          'Occipital + Parietal Cortex',
+          'Frontal Lobe + Default Mode Network'
+      ];
+      return regions[Math.floor(Math.random() * regions.length)];
+  }
+</script>
+            
+            <div class="testimonial fade-in-delay">
+                <blockquote>
+                    "Wave Tech's multimodal approach achieved what single-modality systems couldn't: 
+                    accurate differentiation between visual perception deficits and working memory 
+                    impairments in our stroke patients."
+                    <cite>— Dr. Elena Rodriguez, Director of Neurology, Stanford Medical</cite>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Wave Tech</h2>
+                    <p>Neural Intelligence. Human Impact.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Technology</h4>
+                        <a href="#multimodal-decoding">Multimodal Decoding</a>
+                        <a href="#accuracy-benchmarks">Accuracy Benchmarks</a>
+                        <a href="#api-documentation">API Documentation</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Applications</h4>
+                        <a href="#healthcare">Healthcare Solutions</a>
+                        <a href="#research">Research Tools</a>
+                        <a href="#assistive-tech">Assistive Technology</a>
+                    </div>
+                    
+                    <div class="link-group">
+                        <h4>Company</h4>
+                        <a href="#about">About Us</a>
+                        <a href="#ethics">Ethics & Privacy</a>
+                        <a href="#careers">Careers</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <p>contact@wavetech.ai</p>
+                    <p>+1 (555) 123-4567</p>
+                    <p>San Francisco | Boston | London</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Wave Tech. All rights reserved. | <a href="#privacy">Neural Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+                <p class="tagline">Decoding the language of the brain, one wave at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Dynamic brain wave effect
+        function createBrainWaves() {
+            const container = document.querySelector('.hero');
+            for(let i = 0; i < 5; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'brain-wave-particle';
+                wave.style.cssText = `
+                    position: absolute;
+                    width: ${100 + i * 20}%;
+                    height: ${50 + i * 10}px;
+                    bottom: ${i * 20}px;
+                    left: -${i * 10}%;
+                    background: radial-gradient(ellipse at center, 
+                        rgba(37, 99, 235, ${0.1 - i * 0.02}) 0%, 
+                        transparent 70%);
+                    animation: float ${3 + i}s ease-in-out infinite alternate;
+                    z-index: -1;
+                `;
+                container.appendChild(wave);
+            }
+        }
+
+        // Typewriter effect for tagline
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize effects when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            // Typewriter effect
+            const tagline = document.querySelector('.tagline');
+            if(tagline) {
+                const originalText = tagline.textContent;
+                typeWriter(tagline, originalText);
+            }
+            
+            // Create brain waves
+            createBrainWaves();
+            
+            // Add CSS for floating animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0% { transform: translateX(0) scale(1); opacity: 0.3; }
+                    100% { transform: translateX(20px) scale(1.02); opacity: 0.6; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Sticky header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.9)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
