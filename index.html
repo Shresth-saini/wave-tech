@@ -181,7 +181,7 @@
             z-index: 1000;
             padding: 1.5rem 0;
             backdrop-filter: blur(10px);
-            background: rgba(15, 23, 42, 0.9);
+            background: #0a0e1a;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
         
@@ -194,14 +194,13 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 1.75rem;
-            font-weight: 800;
+            height: 70px;
         }
         
-        .logo-icon {
-            font-size: 2rem;
-            color: var(--primary);
+        .logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
         }
         
         .nav-links {
@@ -590,8 +589,7 @@
         <div class="container">
             <nav class="navbar">
                 <a href="#" class="logo">
-                    <div class="logo-icon">🧠</div>
-                    <span>Wave Tech</span>
+                    <img src="logo.png" alt="Wave Tech">
                 </a>
                 <div class="nav-links">
                     <a href="#technology" class="nav-link">Technology</a>
